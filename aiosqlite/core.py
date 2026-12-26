@@ -138,7 +138,7 @@ class Connection:
 
         return self._connection
 
-    def _execute_insert(self, sql: str, parameters: Any) -> Optional[tuple]:
+    def _execute_insert(self, sql: str, parameters: Any) -> tuple:
         cursor = self._conn.execute(sql, parameters)
         return (cursor.lastrowid,)
 
@@ -225,7 +225,7 @@ class Connection:
     @contextmanager
     async def execute_insert(
         self, sql: str, parameters: Optional[Iterable[Any]] = None
-    ) -> Optional[tuple]:
+    ) -> tuple:
         """Helper to insert and get the last_insert_rowid."""
         if parameters is None:
             parameters = []
